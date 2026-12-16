@@ -1,0 +1,7 @@
+---
+title: "ExamFinal"
+author: "Diego S. Lopez"
+date: "2026-12-16"
+output: html_document
+---
+
