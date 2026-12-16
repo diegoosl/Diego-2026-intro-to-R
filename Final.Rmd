@@ -1,0 +1,43 @@
+---
+title: "My website!"
+author: "Diego S. Lopez"
+date: "`r format(Sys.time(), '%Y-%b-%d, %I:%M %p')`"
+output:
+  prettydoc::html_pretty:
+  theme: cayman
+  highlight: github
+---
+
+# About me: <br>
+
+
+<img src="C:\Users\diego\Documents\Diego 2026 intro to R\running.jpeg" width="550" height="320"/>
+
+#### A photo of me (grey shirt) running with my friends. <br> <br> <br> <br>
+
+
+### Hello! My name is Diego Lopez. Im an aspiring entomologist. As of August 2026, I started learning R.
+
+
+# Fun facts:
+
+* Im a college student in my fourth year. <br>
+
+
+* I would love to study any insect I could, but im quite fond of ants. <br>
+
+
+* I love the nature side of biology because of the videogames I used to play when I was growing up. <br> <br> <br>
+
+
+## Assignment section:
+
+R Tutorials Prompts: <br>
+[Homework 1](assignment1.html) <br>
+[Homework 2](assignment2.html) <br>
+[Homework 3](assignment3.html) <br>
+[Homework 4](assignment4.html) <br>
+[Exam 1](exam-1.html) <br>
+[Final](Final.html)
+
+
