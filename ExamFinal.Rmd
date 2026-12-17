@@ -5,3 +5,139 @@ date: "2026-12-16"
 output: html_document
 ---
 
+install.packages("coin")
+library(readr)
+library(ggplot2)
+library(dplyr)
+library(readxl)
+library(tidyverse)
+library(lessR)
+library(readxl)
+library(BSDA)
+library(RVAideMemoire) # shapiro.test
+library(car) # ncvTest
+library(coin) # effect size
+library(rstatix) # effect size
+
+```{r}
+
+library(readr)
+library(ggplot2)
+library(dplyr)
+library(readxl)
+library(tidyverse)
+library(lessR)
+library(readxl)
+library(BSDA)
+library(RVAideMemoire) # shapiro.test
+library(car) # ncvTest
+library(coin) # effect size
+library(rstatix) # effect size
+
+# ANOVA
+
+# Q1. 
+
+insect_richness <- read_csv("insect_richness.csv")
+
+summary(insect_richness)
+
+ggplot(insect_richness, aes(x=urbanName, y=Richness)) + geom_boxplot()
+
+modIN <- aov(Richness ~ urbanName, data=insect_richness)
+
+summary(modIN)
+
+residuals <- residuals(modIN)
+
+residuals
+
+shapiro.test(residuals)
+
+leveneTest(Richness ~ urbanName, data=insect_richness)
+
+# No evidencia de varianzas dif.
+
+par(mfrow = c(2,2))
+plot(modIN)
+
+TukeyHSD(modIN)
+
+summary.lm(modIN)$r.squared
+
+# Different land-use categories can influence insect richness due to abundance of resources and differences in conditions. We used a one way ANOVA to determine if there is a difference in insect richness in four different types of land-use categories. For normality and homogeneity we used the Shapiro-Wilk test, Levene test and graphs. Although the residuals showed significant deviations from normality (p= 0.003671), we didn't find any evidence of significant p values in the variances. ANOVA results showed significant differences in insect richness in the different types of soil (F(3,236) = 4.898, p = 0.00254, R^2 = 0.0586) respectively. We used a Tukey post hoc test to determine in which groups there was significant differences, and the results showed that the Natural category showed better richness than Dense and Developed . Results showed that the type of soil is associated with insect richness, explaining 5.86% of the variation. The results show that theres more insect richness in natural areas in comparison to certain urban areas.
+
+```
+
+
+```{r}
+
+library(readxl)
+library(ggplot2)
+
+# SIMPLE LINEAR
+
+# Q2.
+
+smoke <- read_xlsx("smoke.xlsx")
+
+summary(smoke)
+
+ggplot(smoke, aes(x= smoking, y= mortality)) +
+  geom_point() +
+  geom_smooth(method = lm, se=F)
+
+mod <- lm(mortality ~ smoking, data = smoke)
+
+summary(mod)
+
+# very small p, we reject the null hypothesis.
+
+
+residuals <- residuals(mod)
+
+residuals
+
+shapiro.test(residuals)
+
+par(mfrow = c(2,2))
+plot(mod)
+
+
+# Cigarette consumption is a risk factor asociated with lung cancer. To determine whether the cigarette consumption index predicts the lung cancer mortality index, we did a linear regression using data from 25 occupational groups in England. The assumptions of this model were evaluated using the Shapiro-Wilk test and graphs. The graphs showed approximately constant variance and normally distributed residuals. The Shapiro-Wilk test did not show significant evidence of the residuals not being normally distributed (p = 0.422). The results of the regression showed a positive relationship between variables (F(1,23) = 24.23, p = 0.00005658, R^2 = 0.513). The cigarette consumption index explained 51.3% of the variation in the mortality index. Results showed that groups with a higher cigarette consumption index show a higher lung cancer mortality index.
+
+```
+
+```{r}
+
+library(readr)
+library(ggplot2)
+library(ggcorrplot)
+
+# CORRELATION
+
+# Q3
+
+fish_guppies <- read_csv("fish_guppies.csv")
+
+summary(fish_guppies)
+
+ggplot(fish_guppies,
+       aes(x= fatherOrnamentation, y= sonAttractiveness)) +
+  geom_point() + 
+  geom_smooth(method=lm, se=F)
+
+shapiro.test(fish_guppies$fatherOrnamentation)
+# normal
+shapiro.test(fish_guppies$sonAttractiveness)
+# normal
+
+cor.test(fish_guppies$fatherOrnamentation,
+         fish_guppies$sonAttractiveness,
+         method= "pearson",
+         exact= FALSE)
+
+# The ornamentation of the male guppy could be related to the sexual attractiveness of their offspring. To determine if there is a relationship between the ornaments on male guppies and the sexual attractiveness of their sons, a Pearson test was conducted using 36 observations. The normality assumptions were conducted with the Shapiro-Wilk test, which did not show any significant deviations of normality for the fathers ornamentation (p = 0.09717) and the sons sexual attractiveness (p = 0.5329). A scatter plot showed a linear tendency between both variables. The results showed a positive and significant correlation (r(34) = 0.614, p = 0.00006784). This suggests that males with more ornamentation produce sons with  higher sexual attractiveness. However, this correlation does not imply causation and is not able to make conclusions about descendant survival rates.
+
+```
+
